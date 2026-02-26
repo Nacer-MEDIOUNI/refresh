@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ===== Theme Tokens (matching portfolio palette) ===== */
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.08);
+  --surface-primary: #111111;
+  --surface-secondary: #1a1a1a;
+  --surface-tertiary: #262626;
+  --accent: #ffffff;
+  --accent-hover: #f3f4f6;
+
+  /* Module accent colors */
+  --module-html: #3b82f6;
+  --module-a11y: #a855f7;
+  --module-seo: #22c55e;
+  --module-perf: #f97316;
+  --module-ux: #ec4899;
+
+  /* Quiz feedback */
+  --correct: #22c55e;
+  --correct-bg: rgba(34, 197, 94, 0.1);
+  --incorrect: #ef4444;
+  --incorrect-bg: rgba(239, 68, 68, 0.1);
+
+  /* Callout variants */
+  --callout-tip: #3b82f6;
+  --callout-tip-bg: rgba(59, 130, 246, 0.08);
+  --callout-warning: #f59e0b;
+  --callout-warning-bg: rgba(245, 158, 11, 0.08);
+  --callout-info: #8b5cf6;
+  --callout-info-bg: rgba(139, 92, 246, 0.08);
+
+  /* Code block */
+  --code-bg: #111111;
+  --code-border: rgba(255, 255, 255, 0.08);
+
+  /* Sizing */
+  --max-width: 83.25rem;
+  --content-width: 48rem;
+  --nav-height: 4rem;
+
+  /* Pattern */
+  --pattern-fg: rgba(255, 255, 255, 0.06);
+}
+
+:root.light {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border-primary: #e5e7eb;
+  --border-secondary: #f3f4f6;
+  --surface-primary: #ffffff;
+  --surface-secondary: #f9fafb;
+  --surface-tertiary: #f3f4f6;
+  --accent: #1a1a1a;
+  --accent-hover: #374151;
+
+  --correct-bg: rgba(34, 197, 94, 0.08);
+  --incorrect-bg: rgba(239, 68, 68, 0.08);
+  --callout-tip-bg: rgba(59, 130, 246, 0.06);
+  --callout-warning-bg: rgba(245, 158, 11, 0.06);
+  --callout-info-bg: rgba(139, 92, 246, 0.06);
+
+  --code-bg: #f9fafb;
+  --code-border: rgba(0, 0, 0, 0.08);
+
+  --pattern-fg: rgba(0, 0, 0, 0.04);
+}
+
+/* ===== Tailwind v4 Theme Integration ===== */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --spacing-nav: 4rem;
+  --max-width-site: 83.25rem;
+  --max-width-lesson: 48rem;
+}
+
+/* ===== Base Styles (in @layer base so Tailwind utilities can override) ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  :root.light body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+  }
+
+  :root.dark body {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-playfair), Georgia, serif;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-tertiary);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+  }
+
+  :root.light ::selection {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  code {
+    font-family: "Fira Code", "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 0.875em;
+    background: var(--code-bg);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--code-border);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== Component styles (in @layer components) ===== */
+@layer components {
+  .transition-theme {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .backdrop-blur-nav {
+    backdrop-filter: blur(24px);
+  }
+
+  :root.dark .backdrop-blur-nav {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  :root.light .backdrop-blur-nav {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .pattern-background {
+    background-image: repeating-linear-gradient(
+      315deg,
+      var(--pattern-fg) 0,
+      var(--pattern-fg) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+    background-attachment: fixed;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-module="semantic-html"] { --module-accent: var(--module-html); }
+  [data-module="accessibility"] { --module-accent: var(--module-a11y); }
+  [data-module="seo"] { --module-accent: var(--module-seo); }
+  [data-module="performance"] { --module-accent: var(--module-perf); }
+  [data-module="ux-principles"] { --module-accent: var(--module-ux); }
+}
+
+/* ===== Animations (in @layer utilities so they work alongside Tailwind) ===== */
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in-delay-1 {
+    animation: fadeInUp 0.5s ease-out 0.08s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay-2 {
+    animation: fadeInUp 0.5s ease-out 0.16s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay-3 {
+    animation: fadeInUp 0.5s ease-out 0.24s forwards;
+    opacity: 0;
+  }
+
+  .animate-card-in {
+    animation: fadeInUp 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-card-in:nth-child(1) { animation-delay: 0.1s; }
+  .animate-card-in:nth-child(2) { animation-delay: 0.16s; }
+  .animate-card-in:nth-child(3) { animation-delay: 0.22s; }
+  .animate-card-in:nth-child(4) { animation-delay: 0.28s; }
+  .animate-card-in:nth-child(5) { animation-delay: 0.34s; }
+}
